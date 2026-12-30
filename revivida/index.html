@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmprenRed Argentina — revivida</title>
+<meta name="description" content="Red social para emprendedores y proveedores de toda la Argentina. Proyecto de 2023 revivido en diciembre de 2026 desde lo que sobrevivió.">
+<style>
+:root{--bg:#0f1420;--card:#1a2233;--ink:#eef2f8;--mut:#9fb0c7;--acc:#ffb020;--acc2:#2dd4bf;--line:#2a3650}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#24365e,transparent),var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:rgba(15,20,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;z-index:5}
+.logo{font-weight:800;font-size:1.3rem}.logo b{color:var(--acc)}
+nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:var(--mut);text-decoration:none;font-weight:600}nav a:hover{color:var(--ink)}
+.cartbtn{margin-left:auto;background:var(--acc);color:#1a1200;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+.hero{text-align:center;padding:44px 10px 30px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.1em 0}.hero h1 b{color:var(--acc)}
+.hero p{color:var(--mut);max-width:720px;margin:14px auto;font-size:1.08rem;line-height:1.55}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--acc2);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+h2{margin:42px 0 16px;font-size:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .ava{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:#10131c;margin-bottom:12px}
+.card h3{margin:.2em 0}.card p{color:var(--mut);line-height:1.5;margin:.4em 0}
+.price{font-size:1.25rem;font-weight:800;color:var(--acc2)}
+.add{margin-top:12px;background:transparent;border:1px solid var(--acc);color:var(--acc);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.add:hover{background:var(--acc);color:#1a1200}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+input,select{padding:11px;border-radius:10px;border:1px solid var(--line);background:#121a2a;color:var(--ink);font:inherit}
+.submit{grid-column:1/-1;background:var(--acc2);color:#04211c;border:0;border-radius:12px;padding:13px;font-weight:800;cursor:pointer;font-size:1rem}
+.note{color:var(--mut);font-size:.9rem;line-height:1.55}
+#drawer{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10}
+#panel{position:absolute;right:0;top:0;height:100%;width:min(380px,92vw);background:#141c2d;border-left:1px solid var(--line);padding:22px;overflow:auto}
+#panel h3{margin-top:0}.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item button{background:none;border:0;color:#ff7a7a;cursor:pointer;font-weight:700}
+.total{font-size:1.2rem;font-weight:800;margin:16px 0}
+.close{background:var(--acc);border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mut)}
+.historia{background:#141c2d;border:1px dashed var(--line);border-radius:16px;padding:20px;line-height:1.6;color:var(--mut)}
+.historia b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Empren<b>Red</b></div>
+  <nav><a href="#inicio">Inicio</a><a href="#contactos">Mis Contactos</a><a href="#catalogo">Mi Catálogo</a><a href="#registro">Registrarse</a><a href="#historia">Historia</a></nav>
+  <button class="cartbtn" id="openCart">Carrito · <span id="count">0</span></button>
+</header>
+<main id="inicio">
+  <section class="hero">
+    <span class="badge">PROYECTO 2023 · REVIVIDO EN DICIEMBRE DE 2026</span>
+    <h1>Empren<b>Red</b> Argentina</h1>
+    <p>Somos una red social pensada para mejorar la comunicación entre futuros emprendedores y proveedores, para que <b>emprender</b> sea más fácil para todos y el contacto con diferentes proveedores sea solo con un click.</p>
+    <p>Conectate con proveedores de toda la Argentina. ¡Emprendé con EmprenRed!</p>
+  </section>
+
+  <h2 id="contactos">Mis Contactos</h2>
+  <div class="grid" id="contacts"></div>
+
+  <h2 id="catalogo">Mi Catálogo</h2>
+  <div class="grid" id="products"></div>
+  <p class="note">Productos y precios tomados de la plantilla original del catálogo que sobrevivió en el proyecto compilado. El carrito funciona acá mismo, sin servidor: es la demo revivida del flujo productos → carrito → venta que tenía el back de 2023.</p>
+
+  <h2 id="registro">¡Bienvenid@! Unirte es fácil y gratuito</h2>
+  <form id="reg">
+    <label>Nombre<input required minlength="2" name="nombre" autocomplete="given-name"></label>
+    <label>Apellido<input required minlength="2" name="apellido" autocomplete="family-name"></label>
+    <label>Provincia<select required id="provincia" name="provincia"><option value="">Seleccione una Provincia...</option></select></label>
+    <label>Email<input required type="email" name="email" autocomplete="email"></label>
+    <label>Contraseña<input required type="password" minlength="8" name="clave" autocomplete="new-password"></label>
+    <label>Confirme Contraseña<input required type="password" minlength="8" name="clave2" autocomplete="new-password"></label>
+    <button class="submit" type="submit">Crear mi cuenta</button>
+    <p class="note" id="regMsg" style="grid-column:1/-1;margin:0"></p>
+  </form>
+  <p class="note">Conectate con cientos de emprendimientos, publicá tu catálogo, encontrá clientes o también encontrá proveedores. Esta demo no guarda ni envía tus datos: el registro original vivía en el back Spring Boot de 2023.</p>
+
+  <h2 id="historia">Historia de esta revivida</h2>
+  <div class="historia">
+    <p><b>RY-Argentina</b> fue un proyecto mío de enero-febrero de 2023: un back en Spring Boot con usuarios, productos, carrito, ventas y pagos, y estas pantallas de <b>EmprenRed</b>. Del código fuente no quedó nada: solo sobrevivió la carpeta compilada, con las plantillas, los estilos y las clases.</p>
+    <p>En diciembre de 2026 lo rescaté y lo reviví desde lo que sobrevivió: mismos contactos, mismo catálogo, mismo registro con provincias argentinas. El original compilado queda intacto en este repo, como archivo histórico.</p>
+  </div>
+</main>
+<footer>EmprenRed · Seguinos en nuestras redes · Revivida sin servidor, sin registro y sin rastreadores</footer>
+
+<div id="drawer" role="dialog" aria-label="Carrito">
+  <div id="panel">
+    <h3>Tu carrito</h3>
+    <div id="items"></div>
+    <div class="total">Total: $<span id="total">0</span></div>
+    <p class="note" id="saleMsg"></p>
+    <button class="close" id="checkout">Confirmar venta</button>
+    <button class="close" id="closeCart" style="background:#2a3650;color:var(--ink)">Cerrar</button>
+  </div>
+</div>
+
+<script>
+const contacts=[
+ {n:"Di Festa",d:"Artículos de cotillón para todo tipo de fiestas y eventos. ¡Hacenos tu consulta! Venta de paquetes armados. Cotillón luminoso.",c:"#ffb020"},
+ {n:"Insumos Marta",d:"Encontrá todos los productos de repostería aquí. Artículos y comestibles, ingresá ahora. Estamos para asesorarte.",c:"#2dd4bf"},
+ {n:"Theyler Pack",d:"Contamos con todo el packaging para tu emprendimiento o empresa, contactanos y te ayudamos.",c:"#f472b6"}
+];
+const products=[
+ {n:"Remeras Top",d:"Remeras top en color negro, blanco, rosa. Talles del 1 al 6. Hermosa calidad.",p:1100,c:"#f472b6"},
+ {n:"Cotillón luminoso",d:"Paquetes armados para fiestas y eventos, de Di Festa.",p:2500,c:"#ffb020"},
+ {n:"Insumos de repostería",d:"Artículos y comestibles para tu emprendimiento, de Insumos Marta.",p:1800,c:"#2dd4bf"},
+ {n:"Packaging emprendedor",d:"Cajas y empaques para tu empresa, de Theyler Pack.",p:3200,c:"#93c5fd"}
+];
+const $=s=>document.querySelector(s);
+$("#contacts").innerHTML=contacts.map(x=>`<article class="card"><div class="ava" style="background:${x.c}">${x.n.split(" ").map(w=>w[0]).join("")}</div><h3>${x.n}</h3><p>${x.d}</p></article>`).join("");
+$("#products").innerHTML=products.map((x,i)=>`<article class="card"><div class="ava" style="background:${x.c}">${x.n[0]}</div><h3>${x.n}</h3><p>${x.d}</p><div class="price">$${x.p.toLocaleString("es-AR")}</div><button class="add" data-add="${i}">Agregar al carrito</button></article>`).join("");
+let cart=[];
+function render(){
+ $("#count").textContent=cart.length;
+ $("#items").innerHTML=cart.length?cart.map((x,i)=>`<div class="item"><span>${x.n}</span><span>$${x.p.toLocaleString("es-AR")} <button data-quit="${i}" aria-label="Quitar">×</button></span></div>`).join(""):'<p class="note">El carrito está vacío. Agregá algo del catálogo.</p>';
+ $("#total").textContent=cart.reduce((a,x)=>a+x.p,0).toLocaleString("es-AR");
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]"),q=e.target.closest("[data-quit]");
+ if(a){cart.push(products[+a.dataset.add]);render();}
+ if(q){cart.splice(+q.dataset.quit,1);render();}
+});
+$("#openCart").onclick=()=>{$("#drawer").style.display="block";render();};
+$("#closeCart").onclick=()=>$("#drawer").style.display="none";
+$("#drawer").onclick=e=>{if(e.target.id==="drawer")e.target.style.display="none";};
+$("#checkout").onclick=()=>{
+ $("#saleMsg").textContent=cart.length?`Venta confirmada en la demo: ${cart.length} producto(s) por $${cart.reduce((a,x)=>a+x.p,0).toLocaleString("es-AR")}. En 2023 esto seguía al pago con Mercado Pago desde el back.`:"Primero agregá un producto del catálogo.";
+ if(cart.length){cart=[];render();}
+};
+const provincias=["Buenos Aires","Buenos Aires Capital","Catamarca","Chaco","Chubut","Cordoba","Corrientes","Entre Rios","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquen","Rio Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucuman"].sort();
+$("#provincia").innerHTML+="<option>"+provincias.join("</option><option>")+"</option>";
+$("#reg").onsubmit=e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ $("#regMsg").textContent=f.get("clave")!==f.get("clave2")?"Las contraseñas no coinciden. Revisalas y probá de nuevo.":`¡Bienvenid@, ${f.get("nombre")}! Cuenta demo creada para ${f.get("provincia")}. No se guardó ningún dato.`;
+ if(f.get("clave")===f.get("clave2"))e.target.reset();
+};
+render();
+</script>
+</body>
+</html>
